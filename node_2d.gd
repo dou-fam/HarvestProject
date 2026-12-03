@@ -37,3 +37,8 @@ func _on_walljumpupgrade_body_entered(body: Node2D) -> void:
 	if body.has_method("activate_wall_jump"):
 		body.activate_wall_jump()
 		$walljumpupgrade.queue_free()
+
+
+func _on_acid_body_entered(body: Node2D) -> void:
+	if body is CharacterBody2D:
+		body.death()

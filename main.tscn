@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://du6iyxsm4g0rp" path="res://pixil-frame-0 (1).png" id="4_5vw27"]
 [ext_resource type="Texture2D" uid="uid://gam8sraniqqh" path="res://pixil-frame-0.png" id="5_kek77"]
 [ext_resource type="Texture2D" uid="uid://cchdr0qhfb5rq" path="res://pixil-frame-0 (2).png" id="6_4c57u"]
+[ext_resource type="Texture2D" uid="uid://xuumixya5rpy" path="res://Untitled 11-26-2026 02-25-54.png" id="6_cegan"]
 [ext_resource type="Script" uid="uid://bulirtbwvikq" path="res://shakecamera.gd" id="7_efxa6"]
 [ext_resource type="Texture2D" uid="uid://cfo0h2a0fpbpb" path="res://pixel-minimalist-gear-icon-game-260nw-2616269761-removebg-preview.png" id="7_kek77"]
 [ext_resource type="Texture2D" uid="uid://djdd7kpu2m7ur" path="res://images-removebg-preview.png" id="8_4c57u"]
@@ -73,6 +74,14 @@ texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_82xsv"]
+texture = ExtResource("6_cegan")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_g7b7a"]
 tile_size = Vector2i(128, 128)
 physics_layer_0/collision_layer = 1
@@ -80,6 +89,7 @@ sources/1 = SubResource("TileSetAtlasSource_efxa6")
 sources/2 = SubResource("TileSetAtlasSource_dg77c")
 sources/3 = SubResource("TileSetAtlasSource_ycdy4")
 sources/0 = SubResource("TileSetAtlasSource_2cqfq")
+sources/5 = SubResource("TileSetAtlasSource_82xsv")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vivmo"]
 atlas = ExtResource("8_vivmo")
@@ -319,6 +329,31 @@ _data = {
 &"deathani": SubResource("Animation_dg77c")
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_htxhm"]
+atlas = ExtResource("6_cegan")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rl1p"]
+atlas = ExtResource("6_cegan")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0vqj8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htxhm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0rl1p")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iop7g"]
+size = Vector2(90, 40)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0vqj8"]
 size = Vector2(36, 40)
 
@@ -358,7 +393,7 @@ gear_texture = ExtResource("7_kek77")
 position = Vector2(0, -13)
 scale = Vector2(0.6, 0.6)
 sprite_frames = SubResource("SpriteFrames_g7b7a")
-animation = &"crouch"
+animation = &"idle"
 autoplay = "idle"
 
 [node name="normalcol" type="CollisionShape2D" parent="CharacterBody2D" unique_id=828270408]
@@ -437,6 +472,19 @@ texture = ExtResource("7_kek77")
 visible = false
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("8_4c57u")
+
+[node name="acid" type="Area2D" parent="." unique_id=129864363]
+position = Vector2(82, 497)
+
+[node name="acidsprite" type="AnimatedSprite2D" parent="acid" unique_id=955794601]
+position = Vector2(555, -25)
+scale = Vector2(0.703125, 0.62499994)
+sprite_frames = SubResource("SpriteFrames_0vqj8")
+frame_progress = 0.42655128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="acid" unique_id=421833795]
+position = Vector2(555, -5)
+shape = SubResource("RectangleShape2D_iop7g")
 
 [node name="jumpboostupgrade" type="Area2D" parent="." unique_id=408537829]
 
@@ -714,6 +762,7 @@ wait_time = 3.5
 [node name="dashtimer" type="Timer" parent="." unique_id=252621551]
 one_shot = true
 
+[connection signal="body_entered" from="acid" to="." method="_on_acid_body_entered"]
 [connection signal="body_entered" from="jumpboostupgrade" to="." method="_on_jumpboostupgrade_body_entered"]
 [connection signal="body_entered" from="grapplinghookupgrade" to="." method="_on_grapplinghookupgrade_body_entered"]
 [connection signal="body_entered" from="walljumpupgrade" to="." method="_on_walljumpupgrade_body_entered"]
