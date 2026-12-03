@@ -1,7 +1,9 @@
 extends CharacterBody2D
 
 @onready var sprite_2d: AnimatedSprite2D = $Sprite2D
-@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+@onready var normalcol: CollisionShape2D = $normalcol
+@onready var crouchcol: CollisionShape2D = $crouchcol
+
 
 var SPEED = 400.0
 const JUMP_VELOCITY = -550.0
@@ -84,19 +86,24 @@ func _physics_process(delta: float) -> void:
 
 	if is_on_wall_only() and velocity.y > 0 and can_walljump == true:
 		sprite_2d.play("wall_slide")
-		set_hitbox(Vector2(26, 52), Vector2(0.0, -15.5))
+		$normalcol.disabled = false
+		$crouchcol.disabled = true
 	elif not is_on_floor():
 		sprite_2d.play("jump")
-		set_hitbox(Vector2(26, 44), Vector2(0.0, -11.5))
-	elif Input.is_action_pressed("ui_down"):
+		$normalcol.disabled = false
+		$crouchcol.disabled = true
+	elif Input.is_action_pressed("crouch"):
 		sprite_2d.play("crouch")
-		set_hitbox(Vector2(26, 34), Vector2(0.0, -6.5))
+		$normalcol.disabled = true
+		$crouchcol.disabled = false
 	elif direction != 0:
 		sprite_2d.play("walk")
-		set_hitbox(Vector2(26, 52), Vector2(0.0, -15.5))
+		$normalcol.disabled = false
+		$crouchcol.disabled = true
 	else:
 		sprite_2d.play("idle")
-		set_hitbox(Vector2(26, 52), Vector2(0.0, -15.5))
+		$normalcol.disabled = false
+		$crouchcol.disabled = true
 	
 	if global_position.y > 635:
 		death()
@@ -174,11 +181,6 @@ func spawn_player(pos):
 	dead = false
 	$Sprite2D.show()
 	
-
-func set_hitbox(new_size: Vector2, new_offset: Vector2) -> void:
-	if collision_shape_2d.shape.size != new_size:
-		collision_shape_2d.shape.size = new_size
-		collision_shape_2d.position = new_offset
 	
 func hook():
 	$raycast.look_at(get_global_mouse_position())

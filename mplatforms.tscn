@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://c2mju7cdxicy0"]
+
+[ext_resource type="Texture2D" uid="uid://jwtbrmq7miwm" path="res://Untitled 11-26-2026 11-07-45.png" id="1_phiy6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r4fcn"]
+atlas = ExtResource("1_phiy6")
+region = Rect2(0, 96, 96, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vtp5f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r4fcn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f2iyt"]
+size = Vector2(96, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vtp5f"]
+size = Vector2(5, 14.25)
+
+[node name="Area2D" type="Area2D" unique_id=1357207896]
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1270309401]
+sprite_frames = SubResource("SpriteFrames_vtp5f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1633215241]
+position = Vector2(0, 13.5)
+shape = SubResource("RectangleShape2D_f2iyt")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=987929167]
+position = Vector2(-45.5, 7.125)
+shape = SubResource("RectangleShape2D_vtp5f")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=1161230036]
+position = Vector2(45.5, 7.25)
+shape = SubResource("RectangleShape2D_vtp5f")
+
+[node name="Timer" type="Timer" parent="." unique_id=711048249]
+wait_time = 4.0
+autostart = true
