@@ -23,8 +23,8 @@ var rope_length = 500
 var current_rope_length
 var gravity1 = 100
 var motion = Vector2()
-var can_hook = false
-var can_walljump = false
+var can_hook = true
+var can_walljump = true
 
 func gravity():
 	motion.y += gravity1
@@ -134,6 +134,8 @@ func death():
 	if dead:
 		return
 	dead = true
+	if hooked == true:
+		hooked = false
 	$Sprite2D.hide()
 	set_physics_process(false)
 	$deathring.show()
